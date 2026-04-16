@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sarvam AI — Text to Speech</title>
+    <meta name="description"
+        content="Convert text into natural-sounding speech in 11 Indian languages using Sarvam AI's Bulbul TTS engine." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <!-- Animated background blobs -->
+    <div class="bg-blobs" aria-hidden="true">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-wrapper">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="16" cy="16" r="14" fill="url(#lg1)" />
+                        <path d="M10 22 Q16 8 22 22" stroke="white" stroke-width="2.5" stroke-linecap="round"
+                            fill="none" />
+                        <circle cx="13" cy="18" r="1.5" fill="white" />
+                        <circle cx="16" cy="13" r="1.5" fill="white" />
+                        <circle cx="19" cy="18" r="1.5" fill="white" />
+                        <defs>
+                            <linearGradient id="lg1" x1="0" y1="0" x2="32" y2="32">
+                                <stop offset="0%" stop-color="#6366f1" />
+                                <stop offset="100%" stop-color="#a855f7" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="logo-text">Sarvam <span class="logo-accent">TTS</span></span>
+            </div>
+            <div class="header-badge">Bulbul v3 Model</div>
+        </header>
+
+        <!-- Main Card -->
+        <main class="main-card">
+            <div class="card-header">
+                <h1 class="card-title">Text to Speech</h1>
+                <p class="card-subtitle">Convert text into natural-sounding audio across 11 Indian languages</p>
+            </div>
+
+            <!-- API Key Section -->
+            <section class="section" id="api-key-section">
+                <label class="field-label" for="api-key">
+                    <span class="label-icon">🔑</span> API Key
+                </label>
+                <div class="api-key-row">
+                    <input type="password" id="api-key" class="input"
+                        placeholder="Enter your Sarvam AI API subscription key" autocomplete="off" />
+                    <button class="btn-icon" id="toggle-key" title="Show/Hide API Key"
+                        aria-label="Toggle API key visibility">
+                        <svg id="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Text Input -->
+            <section class="section">
+                <label class="field-label" for="text-input">
+                    <span class="label-icon">📝</span> Text Input
+                    <span class="char-count" id="char-count">0 / 2500</span>
+                </label>
+                <textarea id="text-input" class="textarea"
+                    placeholder="Type or paste your text here... (max 2500 characters)" maxlength="2500"
+                    rows="5"></textarea>
+            </section>
+
+
+            <!-- Controls Grid -->
+            <div class="controls-grid">
+                <!-- Language -->
+                <div class="section">
+                    <label class="field-label" for="language">
+                        <span class="label-icon">🌐</span> Language
+                    </label>
+                    <div class="select-wrapper">
+                        <select id="language" class="select">
+                            <option value="hi-IN">Hindi (हिन्दी)</option>
+                            <option value="en-IN" selected>English (India)</option>
+                            <option value="bn-IN">Bengali (বাংলা)</option>
+                            <option value="ta-IN">Tamil (தமிழ்)</option>
+                            <option value="te-IN">Telugu (తెలుగు)</option>
+                            <option value="kn-IN">Kannada (ಕನ್ನಡ)</option>
+                            <option value="ml-IN">Malayalam (മലയാളം)</option>
+                            <option value="mr-IN">Marathi (मराठी)</option>
+                            <option value="gu-IN">Gujarati (ગુજરાતી)</option>
+                            <option value="pa-IN">Punjabi (ਪੰਜਾਬੀ)</option>
+                            <option value="od-IN">Odia (ଓଡ଼ିଆ)</option>
+                        </select>
+                        <span class="select-arrow">▾</span>
+                    </div>
+                </div>
+
+                <!-- Voice -->
+                <div class="section">
+                    <label class="field-label" for="voice">
+                        <span class="label-icon">🎙️</span> Voice
+                    </label>
+                    <div class="select-wrapper">
+                        <select id="voice" class="select">
+                            <option value="shubh">Shubh (Default)</option>
+                            <option value="aditya">Aditya</option>
+                            <option value="ritu">Ritu</option>
+                            <option value="priya">Priya</option>
+                            <option value="neha">Neha</option>
+                            <option value="rahul">Rahul</option>
+                            <option value="pooja">Pooja</option>
+                            <option value="rohan">Rohan</option>
+                            <option value="simran">Simran</option>
+                            <option value="kavya">Kavya</option>
+                            <option value="amit">Amit</option>
+                            <option value="dev">Dev</option>
+                            <option value="ishita">Ishita</option>
+                            <option value="shreya">Shreya</option>
+                            <option value="ratan">Ratan</option>
+                            <option value="varun">Varun</option>
+                            <option value="manan">Manan</option>
+                            <option value="kabir">Kabir</option>
+                            <option value="sophia">Sophia</option>
+                            <option value="amelia">Amelia</option>
+                            <option value="tanya">Tanya</option>
+                            <option value="tarun">Tarun</option>
+                            <option value="sunny">Sunny</option>
+                        </select>
+                        <span class="select-arrow">▾</span>
+                    </div>
+                </div>
+
+                <!-- Model -->
+                <div class="section">
+                    <label class="field-label" for="model">
+                        <span class="label-icon">🤖</span> Model
+                    </label>
+                    <div class="select-wrapper">
+                        <select id="model" class="select">
+                            <option value="bulbul:v3" selected>Bulbul v3 (Recommended)</option>
+                            <option value="bulbul:v2">Bulbul v2 (Legacy)</option>
+                        </select>
+                        <span class="select-arrow">▾</span>
+                    </div>
+                </div>
+
+                <!-- Sample Rate -->
+                <div class="section">
+                    <label class="field-label" for="sample-rate">
+                        <span class="label-icon">📻</span> Sample Rate
+                    </label>
+                    <div class="select-wrapper">
+                        <select id="sample-rate" class="select">
+                            <option value="8000">8,000 Hz</option>
+                            <option value="16000">16,000 Hz</option>
+                            <option value="22050">22,050 Hz</option>
+                            <option value="24000" selected>24,000 Hz (Default)</option>
+                            <option value="44100">44,100 Hz</option>
+                            <option value="48000">48,000 Hz</option>
+                        </select>
+                        <span class="select-arrow">▾</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sliders -->
+            <div class="sliders-row">
+                <div class="slider-group">
+                    <label class="field-label" for="pace">
+                        <span class="label-icon">⚡</span> Pace
+                        <span class="slider-val" id="pace-val">1.0</span>
+                    </label>
+                    <input type="range" id="pace" class="slider" min="0.5" max="2.0" step="0.1" value="1.0" />
+                    <div class="slider-track-labels"><span>0.5×</span><span>2.0×</span></div>
+                </div>
+                <div class="slider-group" id="temperature-group">
+                    <label class="field-label" for="temperature">
+                        <span class="label-icon">🌡️</span> Temperature
+                        <span class="slider-val" id="temperature-val">0.6</span>
+                    </label>
+                    <input type="range" id="temperature" class="slider" min="0.01" max="1.0" step="0.01" value="0.6" />
+                    <div class="slider-track-labels"><span>0.01</span><span>1.0</span></div>
+                </div>
+            </div>
+
+
+            <!-- Generate Button -->
+            <button class="btn-generate" id="generate-btn">
+                <span class="btn-inner" id="btn-inner">
+                    <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="5 3 19 12 5 21 5 3" />
+                    </svg>
+                    Generate Speech
+                </span>
+            </button>
+
+            <!-- Status / Error Message -->
+            <div class="status-box" id="status-box" role="alert" aria-live="polite"></div>
+
+            <!-- Audio Player -->
+            <div class="audio-player-wrapper" id="audio-player-wrapper" style="display:none;">
+                <div class="player-header">
+                    <span class="player-title">🔊 Generated Audio</span>
+                    <button class="btn-download" id="download-btn" title="Download Audio">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        Download WAV
+                    </button>
+                </div>
+                <audio id="audio-player" controls class="audio-el"></audio>
+            </div>
+
+            <!-- Embeddable Code Panel -->
+            <div class="code-panel">
+                <div class="code-panel-header">
+                    <span class="code-panel-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+                            <polyline points="16 18 22 12 16 6" />
+                            <polyline points="8 6 2 12 8 18" />
+                        </svg>
+                        Embeddable JS + REST API Code
+                    </span>
+                    <button class="btn-copy" id="copy-btn" title="Copy code to clipboard">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" width="14" height="14">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+                <pre class="code-block"
+                    id="code-block"><code id="code-content">// Configure options above and generate speech to see the live code snippet.</code></pre>
+            </div>
+        </main>
+
+        <footer class="footer">
+            Powered by <a href="https://sarvam.ai" target="_blank" rel="noopener">Sarvam AI</a> · Bulbul TTS Engine
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
